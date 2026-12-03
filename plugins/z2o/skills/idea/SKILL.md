@@ -56,7 +56,7 @@ effort: high
 
 principles.md의 **끝낼 때** 절차를 따른다.
 - 제품명을 정했으면 `progress.md` 헤더의 제품명을 채운다.
-- 다음 단계: `/z2o:platform`
+- 다음 단계: 3단계(`platform`)로 바로 이어간다(끝낼 때 4번).
 
 ## 이 단계에서 하지 않는 것
 
