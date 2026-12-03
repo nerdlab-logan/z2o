@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "z2o(zero-to-one) 플러그인 배포용 마켓플레이스: 아이디어부터 기술 스택·아키텍처까지 대화로 정하는 단계별 상담 스킬",
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "plugins": [
     {
