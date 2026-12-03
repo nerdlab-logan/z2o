@@ -66,7 +66,17 @@ Claude Code에서 아래 두 줄을 차례로 입력합니다.
 
 ```
 /plugin marketplace add nerdlab-logan/z2o
-/plugin install z2o@z2o-marketplace
+/plugin install z2o@nerdlab
+```
+
+### 예전에 설치했다면 (마켓플레이스 이름 변경: `z2o-marketplace` → `nerdlab`)
+
+예전 마켓플레이스를 지우고 다시 추가합니다. 만들어 둔 `docs/z2o/` 문서는 그대로 남습니다.
+
+```
+/plugin marketplace remove z2o-marketplace
+/plugin marketplace add nerdlab-logan/z2o
+/plugin install z2o@nerdlab
 ```
 
 ## 관리 (고칠 때)
