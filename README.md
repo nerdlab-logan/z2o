@@ -1,0 +1,122 @@
+# z2o (zero-to-one)
+
+AI로 소프트웨어를 만들고 싶은데 **무엇을, 어떻게 만들지** 막막할 때 쓰는 Claude Code 플러그인입니다.
+대화로 **개발 영역 → 아이디어 → 플랫폼 → 기술 스택 → 아키텍처**까지 정하고, 결과를 문서로 남깁니다.
+코딩 직전(MVP PRD 작성 전)에서 끝나며, 제품마다 **처음 한 번만** 거치는 과정입니다.
+
+- **다룬다**: 내가 무엇을 만들고 싶은지, 어떤 플랫폼에서 무엇으로 어떤 구조로 만들지
+- **다루지 않는다**: 수익성, 시장성, 사업 모델
+
+## 빠른 시작
+
+```
+/z2o:start
+```
+
+진행 상황을 보고 다음에 실행할 스킬을 알려줍니다.
+
+## 진행 흐름
+
+| 단계 | 명령 | 하는 일 | 결과 문서 |
+|---|---|---|---|
+| 진입 | `/z2o:start` | 소개, 이어서 할 진행 찾기, 다음 단계 안내 | — |
+| 1 | `/z2o:domain` | 제품 종류 선택(사용자 의지) → 나에 대해 3가지 → 플랫폼(잠정) → 프로젝트명 | `01-domain.md`, `progress.md` |
+| 2 | `/z2o:idea` | 아이디어 같이 떠올리기 / 구체화, MVP 핵심 기능 | `02-idea.md` |
+| 3 | `/z2o:platform` | 플랫폼 확정, 세부 방식, 확장 경로 | `03-platform.md` |
+| 4 | `/z2o:stack` | 기술 스택, 리소스(디자인·그래픽·사운드) 확보, 운영 비용 | `04-tech-stack.md` |
+| 5 | `/z2o:architecture` | 구조·개발 스펙, 스파이크, 최종 요약 | `05-architecture.md`, `README.md` |
+
+단계 사이는 자동으로 넘어가지 않습니다. 각 단계가 끝나면 다음 명령을 안내하고, 사용자가 직접 실행합니다.
+
+## 결과물
+
+실행한 폴더 아래에 쌓입니다.
+
+```
+docs/z2o/{프로젝트명}/
+├── progress.md          진행 상황 (이어서 하기에 사용)
+├── 01-domain.md ~ 05-architecture.md
+├── README.md            1~5단계 한 페이지 요약 → MVP PRD의 출발점
+└── research/            리서치 상세 결과
+```
+
+## 리서치
+
+2~5단계에서는 최신 정보(참고 서비스, 스토어 정책, 버전·요금·라이선스, 공식 권장 구조·규정)를 **`z2o-researcher` 에이전트**가 조사합니다.
+
+- 상세 결과는 `research/`에 저장하고, 대화에는 요약만 돌아옵니다.
+- 가격·정책·라이선스는 공식 출처에서만 가져오고, 못 찾으면 "미확인"으로 표시합니다.
+- 관계없는 주제는 여러 에이전트로 동시에 조사합니다.
+
+## 모델·effort 설정
+
+| 대상 | model | effort |
+|---|---|---|
+| start, domain | opus | medium |
+| idea, platform, stack, architecture | opus | high |
+| z2o-researcher | sonnet | medium |
+
+각 `SKILL.md`·에이전트 파일 맨 위(frontmatter)의 `model`, `effort`를 고치면 됩니다. 세션 모델도 Opus로 두고 쓰는 것을 권합니다.
+
+## 설치
+
+Claude Code에서 아래 두 줄을 차례로 입력합니다.
+
+```
+/plugin marketplace add nerdlab-logan/z2o
+/plugin install z2o@z2o-marketplace
+```
+
+## 관리 (고칠 때)
+
+1. 파일 수정
+2. `/reload-plugins`로 반영
+3. `claude plugin validate .` (저장소 루트에서)
+4. 테스트용 폴더에서 `/z2o:start`로 확인
+5. `plugins/z2o/.claude-plugin/plugin.json`의 `version`을 올림 (예: 1.0.0 → 1.0.1)
+6. `git commit` → `git push`
+
+**버전을 올리지 않으면 다른 사람들은 업데이트를 받지 못합니다.** 설치된 버전과 `version` 값이 같으면 바뀐 것이 없다고 보기 때문입니다.
+
+| 바뀐 내용 | 올릴 자리 | 예 |
+|---|---|---|
+| 문구 수정, 버그 수정 | 끝자리 | 1.0.0 → 1.0.1 |
+| 스킬·제품 종류 추가 등 기능 추가 | 가운데 | 1.0.1 → 1.1.0 |
+| 단계 구성·결과 문서 구조처럼 기존 진행과 호환되지 않는 변경 | 앞자리 | 1.1.0 → 2.0.0 |
+
+## 파일 구조
+
+```
+z2o/
+├── .claude-plugin/marketplace.json     설치 목록
+├── README.md                           이 문서
+└── plugins/z2o/
+    ├── .claude-plugin/plugin.json      플러그인 정보
+    ├── skills/
+    │   ├── start/ domain/              진입, 1단계
+    │   └── idea/ platform/ stack/ architecture/
+    │       └── references/research.md  단계별 리서치 방향
+    ├── agents/z2o-researcher.md        리서치 에이전트
+    └── shared/
+        ├── principles.md               공통 대화 원칙, 단계 공통 절차
+        ├── doc-template.md             문서 양식
+        ├── research-common.md          리서치 공통 규칙
+        └── types/                      제품 종류별 전문가 체크리스트 (9종 + ai)
+```
+
+## 고치는 방법
+
+| 바꾸고 싶은 것 | 고칠 파일 |
+|---|---|
+| 제품 종류 추가 | `skills/domain/SKILL.md`의 목록·코드 + `shared/types/{코드}.md` 새로 만들기 + `shared/doc-template.md`의 코드 목록 |
+| 종류별 질문·체크 항목 | `shared/types/{코드}.md` |
+| 단계별 리서치 방향 | `skills/{단계}/references/research.md` |
+| 출처 규칙, 의뢰서 양식 | `shared/research-common.md` |
+| 대화 태도, 금지 사항 | `shared/principles.md` |
+| 문서 양식 | `shared/doc-template.md` |
+
+## 한계와 주의
+
+- 제품마다 처음 한 번만 하는 과정입니다. 출시 후 개선은 별도 운영 사이클로 진행하세요.
+- 법률·규정 관련 내용은 "확인 필요" 목록일 뿐 법률 자문이 아닙니다.
+- 리서치 결과는 조사한 날짜 기준입니다. 가격·정책은 실제 결정 전에 다시 확인하세요.

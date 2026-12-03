@@ -1,0 +1,9 @@
+{
+  "name": "z2o",
+  "version": "1.0.0",
+  "description": "Zero-to-one: AI로 소프트웨어를 만들고 싶은데 무엇을, 어떻게 만들지 막막할 때 대화로 개발 영역 → 아이디어 → 플랫폼 → 기술 스택 → 아키텍처까지 정하는 단계별 스킬 묶음",
+  "author": {
+    "name": "logan"
+  },
+  "keywords": ["planning", "ideation", "tech-stack", "architecture", "korean"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "z2o-marketplace",
+  "owner": {
+    "name": "nerdlab"
+  },
+  "metadata": {
+    "description": "z2o(zero-to-one) 플러그인 배포용 마켓플레이스: 아이디어부터 기술 스택·아키텍처까지 대화로 정하는 단계별 상담 스킬",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "z2o",
+      "source": "./plugins/z2o",
+      "description": "Zero-to-one: 아이디어부터 기술 스택·아키텍처까지 정하는 단계별 상담 스킬"
+    }
+  ]
+}
