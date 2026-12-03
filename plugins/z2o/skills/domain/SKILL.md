@@ -8,7 +8,7 @@ effort: medium
 # z2o 1단계: 개발 영역 (/z2o:domain)
 
 ```
-/z2o:start → [/z2o:domain] → /z2o:idea → /z2o:platform → /z2o:stack → /z2o:architecture
+/z2o:start → [1.domain] → 2.idea → 3.platform → 4.stack → 5.architecture → 6.prd
 ```
 
 "내가 무엇을 개발하고 싶은지"를 정한다. 이게 정해져야 이후 대화가 그 분야의 전문적인 내용이 된다.

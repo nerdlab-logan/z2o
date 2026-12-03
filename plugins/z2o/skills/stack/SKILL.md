@@ -8,7 +8,7 @@ effort: high
 # z2o 4단계: 기술 스택 (/z2o:stack)
 
 ```
-/z2o:start → /z2o:domain → /z2o:idea → /z2o:platform → [/z2o:stack] → /z2o:architecture
+/z2o:start → 1.domain → 2.idea → 3.platform → [4.stack] → 5.architecture → 6.prd
 ```
 
 무엇으로 만들지, 화면과 콘텐츠에 필요한 리소스를 어떻게 구할지 정한다.

@@ -8,7 +8,7 @@ effort: high
 # z2o 3단계: 플랫폼 확정 (/z2o:platform)
 
 ```
-/z2o:start → /z2o:domain → /z2o:idea → [/z2o:platform] → /z2o:stack → /z2o:architecture
+/z2o:start → 1.domain → 2.idea → [3.platform] → 4.stack → 5.architecture → 6.prd
 ```
 
 1단계의 **잠정** 플랫폼을 아이디어 기준으로 다시 검증해 확정한다. 바뀔 이유가 없으면 짧게 확정하고 넘어간다.

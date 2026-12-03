@@ -9,7 +9,8 @@
 | `02-idea.md` | /z2o:idea |
 | `03-platform.md` | /z2o:platform |
 | `04-tech-stack.md` | /z2o:stack |
-| `05-architecture.md`, `README.md` | /z2o:architecture |
+| `05-architecture.md` | /z2o:architecture |
+| `06-concept.md`, `06-prd.md`, `README.md` | /z2o:prd |
 
 ## progress.md
 
@@ -23,14 +24,15 @@
 - AI 기능: {미정 / 없음 / 부가 / 핵심}
 - 플랫폼: {미정 / 웹(잠정) / 웹(확정) 등}
 - 제품명: {미정 / 2단계에서 정한 이름 — 없으면 프로젝트명과 같음}
-- 현재 단계: {1~5 / 완료}
+- 현재 단계: {1~6 / 완료}
 
 ## 단계
 - [ ] 1. 개발 영역 — 01-domain.md (/z2o:domain)
 - [ ] 2. 아이디어 — 02-idea.md (/z2o:idea)
 - [ ] 3. 플랫폼 확정 — 03-platform.md (/z2o:platform)
 - [ ] 4. 기술 스택 — 04-tech-stack.md (/z2o:stack)
-- [ ] 5. 아키텍처·스펙 — 05-architecture.md, README.md (/z2o:architecture)
+- [ ] 5. 아키텍처·스펙 — 05-architecture.md (/z2o:architecture)
+- [ ] 6. 콘셉트·MVP PRD — 06-concept.md, 06-prd.md, README.md (/z2o:prd)
 
 ## 이어서 할 때 알아야 할 것
 - 미결 질문, 사용자가 고민 중이던 것

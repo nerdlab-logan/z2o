@@ -8,7 +8,7 @@ effort: high
 # z2o 2단계: 아이디어 (/z2o:idea)
 
 ```
-/z2o:start → /z2o:domain → [/z2o:idea] → /z2o:platform → /z2o:stack → /z2o:architecture
+/z2o:start → 1.domain → [2.idea] → 3.platform → 4.stack → 5.architecture → 6.prd
 ```
 
 1단계에서 정한 **제품 종류 안에서** 무엇을 만들지 정한다.
