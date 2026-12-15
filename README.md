@@ -1,6 +1,6 @@
 # z2o (zero-to-one)
 
-AI로 소프트웨어를 만들고 싶은데 **무엇을, 어떻게 만들지** 막막할 때 쓰는 Claude Code 플러그인입니다.
+AI로 소프트웨어를 만들고 싶은데 **무엇을, 어떻게 만들지** 막막할 때 쓰는 Claude Code, Codex, Google Antigravity용 플러그인입니다.
 대화로 **개발 영역 → 아이디어 → 플랫폼 → 기술 스택 → 아키텍처 → MVP PRD**까지 정하고, 결과를 문서로 남깁니다.
 코딩 직전(PRD 완성)에서 끝나며, 제품마다 **처음 한 번만** 거치는 과정입니다.
 
@@ -8,6 +8,8 @@ AI로 소프트웨어를 만들고 싶은데 **무엇을, 어떻게 만들지** 
 - **다루지 않는다**: 수익성, 시장성, 사업 모델
 
 ## 빠른 시작
+
+아래 예시와 단계 표는 Claude Code 기준입니다. Codex에서는 `$z2o:start`, Antigravity에서는 `/z2o-start`로 시작합니다. 개별 단계도 같은 방식으로 `start` 자리에 단계 이름을 넣습니다.
 
 ```
 /z2o:start
@@ -66,7 +68,7 @@ docs/z2o/{프로젝트명}/
 - 가격·정책·라이선스는 공식 출처에서만 가져오고, 못 찾으면 "미확인"으로 표시합니다.
 - 관계없는 주제는 여러 에이전트로 동시에 조사합니다.
 
-## 모델·effort 설정
+## Claude Code 모델·effort 설정
 
 | 대상 | model | effort |
 |---|---|---|
@@ -74,9 +76,18 @@ docs/z2o/{프로젝트명}/
 | idea, platform, stack, architecture, prd | opus | high |
 | z2o-researcher | sonnet | medium |
 
-각 `SKILL.md`·에이전트 파일 맨 위(frontmatter)의 `model`, `effort`를 고치면 됩니다. 세션 모델도 Opus로 두고 쓰는 것을 권합니다.
+`scripts/build.mjs`의 `claude.metadata`에서 설정합니다. 세션 모델도 Opus로 두고 쓰는 것을 권합니다.
 
 ## 설치
+
+이 저장소 루트에서 로컬 플러그인을 설치할 수 있습니다.
+
+| 도구 | 설치 |
+|---|---|
+| Codex | `codex plugin marketplace add "$PWD"` 실행 후 `codex plugin add z2o@nerdlab` |
+| Antigravity | `agy plugin install ./dist/antigravity` |
+
+Codex에서는 기존 연구원 지침을 읽고 위임이 가능한 경우에만 서브에이전트를 사용합니다. 위임할 수 없으면 같은 지침에 따라 직접 조사합니다.
 
 Claude Code에서 아래 두 줄을 차례로 입력합니다.
 
@@ -97,12 +108,11 @@ Claude Code에서 아래 두 줄을 차례로 입력합니다.
 
 ## 관리 (고칠 때)
 
-1. 파일 수정
-2. `/reload-plugins`로 반영
-3. `claude plugin validate .` (저장소 루트에서)
-4. 테스트용 폴더에서 `/z2o:start`로 확인
-5. `plugins/z2o/.claude-plugin/plugin.json`의 `version`을 올림 (예: 1.0.0 → 1.0.1)
-6. `git commit` → `git push`
+1. 공통 내용은 `src/`에서, 플랫폼별 변환은 `scripts/build.mjs`에서 수정합니다.
+2. 배포할 때는 `src/plugin.json`의 버전을 올립니다.
+3. Node.js 22 이상에서 `node scripts/build.mjs`로 세 플러그인을 생성합니다.
+4. `claude plugin validate plugins/z2o`, `agy plugin validate ./dist/antigravity --strict`와 Codex 로컬 설치로 확인합니다.
+5. 원본과 생성된 플러그인을 함께 커밋합니다.
 
 **버전을 올리지 않으면 다른 사람들은 업데이트를 받지 못합니다.** 설치된 버전과 `version` 값이 같으면 바뀐 것이 없다고 보기 때문입니다.
 
@@ -116,10 +126,14 @@ Claude Code에서 아래 두 줄을 차례로 입력합니다.
 
 ```
 z2o/
-├── .claude-plugin/marketplace.json     설치 목록
-├── README.md                           이 문서
-└── plugins/z2o/
-    ├── .claude-plugin/plugin.json      플러그인 정보
+├── .claude-plugin/marketplace.json     Claude 설치 목록
+├── .agents/plugins/marketplace.json     Codex 설치 목록
+├── scripts/build.mjs                   플랫폼별 변환
+├── plugins/z2o/                        Claude Code 배포본
+├── dist/codex/                         Codex 배포본
+├── dist/antigravity/                   Antigravity 배포본
+└── src/
+    ├── plugin.json                     공통 플러그인 정보
     ├── skills/
     │   ├── start/ domain/              진입, 1단계
     │   ├── idea/ platform/ stack/ architecture/
@@ -133,7 +147,7 @@ z2o/
         └── types/                      제품 종류별 전문가 체크리스트 (9종 + ai)
 ```
 
-## 고치는 방법
+## 고치는 방법 (src/ 기준)
 
 | 바꾸고 싶은 것 | 고칠 파일 |
 |---|---|
