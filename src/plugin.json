@@ -2,7 +2,7 @@
   "name": "z2o",
   "version": "1.1.0",
   "license": "MIT",
-  "description": "Zero-to-one: AI로 소프트웨어를 만들고 싶은데 무엇을, 어떻게 만들지 막막할 때 대화로 개발 영역 → 아이디어 → 플랫폼 → 기술 스택 → 아키텍처 → MVP PRD까지 정하는 단계별 스킬 묶음",
+  "description": "z2o — AI Product Planning Harness. AI로 소프트웨어를 만들고 싶은 사람을 위해 막연한 아이디어를 구체화하고, 제품 콘셉트와 MVP PRD를 완성합니다. 향후에는 프로젝트 뼈대와 공통 지침을 생성해 새 대화에서 z2o 없이 개발을 시작할 수 있도록 할 예정입니다.",
   "author": {
     "name": "logan"
   },
