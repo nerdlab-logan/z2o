@@ -1,0 +1,31 @@
+name: 기능 및 개선
+description: 기능, 문서 또는 개발 절차의 변경을 제안합니다.
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 배경과 목표
+      description: 어떤 문제를 왜 해결하나요?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 작업 범위
+      description: 변경할 내용과 이번에 제외할 내용을 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 기준
+      description: 성공 여부를 확인할 수 있는 동작을 체크리스트로 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: related
+    attributes:
+      label: 관련 이슈
+      description: 선행 이슈, 상위 이슈 또는 관련 PR 번호를 적어 주세요.
+    validations:
+      required: false
