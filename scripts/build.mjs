@@ -38,7 +38,7 @@ const targets = {
 function render(platform, target, file) {
   const root = platform === 'claude' ? '${CLAUDE_PLUGIN_ROOT}' : relative(dirname(file), '.').replaceAll('\\', '/')
   const vars = { root, input: '현재 요청에서 스킬 호출을 제외한 내용', search: '웹 검색', question: '선택형 질문', ...target }
-  let content = read('src/' + file).replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  let content = read('src/' + file).replaceAll('\r\n', '\n').replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (typeof vars[key] !== 'string') throw Error(file + ': ' + key)
     return vars[key]
   })
