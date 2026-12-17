@@ -20,7 +20,8 @@ const targets = {
     delegation: '단계 스킬에 지정된 플러그인 에이전트를 호출한다.',
     metadata(name, agent) {
       if (agent) return 'model: ' + models.claude + '\ntools: WebSearch, WebFetch, Read, Write, Glob\n'
-      const hint = name === 'start' ? 'argument-hint: "[만들고 싶은 것 (선택)]"\n' : ''
+      const argument = { start: '만들고 싶은 것', setup: '기획 폴더 경로' }[name]
+      const hint = argument ? 'argument-hint: "[' + argument + ' (선택)]"\n' : ''
       return hint + 'model: opus\neffort: ' + (['start', 'domain'].includes(name) ? 'medium' : 'high') + '\n'
     },
   },

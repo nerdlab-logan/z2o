@@ -50,6 +50,14 @@ test('이전 연구원 파일을 정리하고 세 배포본을 원본에서 재�
   }
 })
 
+test('Claude 마켓플레이스와 플러그인에 같은 버전과 설명을 표시한다', () => {
+  const catalog = JSON.parse(read(join(repo, '.claude-plugin/marketplace.json')))
+  const plugin = catalog.plugins.find(entry => entry.name === 'z2o')
+  const manifest = JSON.parse(read(join(repo, plugin.source, '.claude-plugin/plugin.json')))
+  assert.equal(catalog.metadata.version, manifest.version)
+  assert.equal(plugin.description, manifest.description)
+})
+
 for (const { dir, command, prefix, root, call } of targets) {
   test(dir + ' 단계 명령, 발굴 지침, 연구원 경로가 일치한다', () => {
     const plugin = join(repo, dir)
@@ -70,6 +78,41 @@ for (const { dir, command, prefix, root, call } of targets) {
       assert.ok(agent.includes('name: ' + role + '\n'))
       assert.ok(body.includes('`' + call(role) + '`'), stage)
     }
-    for (const stage of ['domain', 'prd']) assert.doesNotMatch(skill(stage), /-researcher/)
+    for (const stage of ['domain', 'prd', 'setup']) assert.doesNotMatch(skill(stage), /-researcher/)
+  })
+
+  test(dir + ' 기획과 초기 설정의 진입 명령과 내부 경로가 연결된다', () => {
+    const plugin = join(repo, dir)
+    const skill = name => 'skills/' + prefix + name + '/SKILL.md'
+    const principles = 'shared/principles.md'
+    const template = 'shared/doc-template.md'
+    const readme = read(join(repo, 'README.md'))
+    const steps = read(join(plugin, template)).matchAll(/^- \[ \] (\d+)\..+ \(([^()]+)\)$/gm)
+    assert.deepEqual(Array.from(steps, ([, n, entry]) => [Number(n), entry]),
+      ['domain', ...stages, 'prd'].map((name, i) => [i + 1, command + name]))
+
+    for (const name of ['start', 'prd', 'setup']) {
+      const body = read(join(plugin, skill(name)))
+      assert.equal(body.match(/^name: (.+)$/m)?.[1], prefix + name)
+      assert.ok(body.includes(command + name))
+      assert.ok(readme.includes('`' + command + name + '`'))
+      assert.ok(body.includes(command + (name === 'setup' ? 'start' : 'setup')))
+    }
+    for (const [from, expected] of [
+      [skill('start'), [principles, skill('prd')]],
+      [skill('prd'), [principles]],
+      [skill('setup'), [principles, template]],
+      [principles, [template, skill('setup')]],
+    ]) {
+      const refs = read(join(plugin, from)).matchAll(/`([^`\n]+\.md)`/g)
+      const paths = Array.from(refs, ([, ref]) => root === '${CLAUDE_PLUGIN_ROOT}'
+        ? ref
+        : join(dirname(from), ref).replaceAll('\\', '/'))
+      for (const to of expected) {
+        const path = root === '${CLAUDE_PLUGIN_ROOT}' ? root + '/' + to : to
+        assert.ok(paths.includes(path), from + ' → ' + path)
+        assert.ok(read(join(plugin, to)).length > 0, to)
+      }
+    }
   })
 }
