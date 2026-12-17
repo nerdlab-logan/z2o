@@ -4,7 +4,6 @@ description: z2o 2단계. 1단계에서 정한 제품 종류 안에서, 아이�
 ---
 
 플러그인 내부 경로는 각 지침 파일의 위치를 기준으로 읽는다. 결과물 docs/z2o/는 사용자 작업 폴더 기준이다.
-이하 모든 연구원 위임·병렬 조사 지시는 ../../shared/research-common.md의 위임 조건을 따른다. 위임할 수 없으면 직접 조사한다.
 
 # z2o 2단계: 아이디어 ($z2o:idea)
 
@@ -20,7 +19,7 @@ $z2o:start → 1.domain → [2.idea] → 3.platform → 4.stack → 5.architectu
 1. `../../shared/principles.md`를 읽고 따른다.
 2. principles.md의 **단계 스킬 공통 절차 > 시작할 때**를 따른다. 선행 단계: `01-domain.md`.
 3. 체크리스트 `types/{코드}.md`의 **2단계** 항목을 이 단계에서 반드시 다룬다.
-4. 사용자에게 아이디어가 있는지 묻고 아래 둘 중 하나로 진행한다.
+4. 이미 전달된 아이디어가 있으면 B로 간다. 모르면 사용자에게 아이디어가 있는지 묻고 아래 둘 중 하나로 진행한다.
 
 ## A. 아이디어가 없으면 — 같이 떠올리기
 
@@ -38,9 +37,8 @@ $z2o:start → 1.domain → [2.idea] → 3.platform → 4.stack → 5.architectu
 
 ## 리서치
 
-- 방법: `../../skills/idea/references/research.md` (참고 서비스 분석). 공통 규칙: `../../shared/research-common.md`
-- `z2o-researcher` 에이전트에 의뢰서를 넘겨 맡긴다. 결과 파일: `research/02-reference-services.md`
-- B는 아이디어 정리 직후 1회. A는 후보를 2~3개로 좁혔을 때 사용자가 원하면.
+- `../../shared/research-common.md`를 읽고 `../../agents/idea-researcher.md`의 연구원에게만 의뢰한다.
+- B는 한 문장으로 정리한 직후, A는 후보가 2~3개이고 사용자가 원할 때 핵심 동작이 비슷한 제품·게임·도구의 기능과 사용자 불편을 묻는다. MVP 확정 전 첫 버전의 근거가 더 필요하면 그 부분만 추가로 맡긴다. 결과 파일은 `research/02-reference-services.md`다.
 - 결과 중 공통 기능·뺄 수 있는 기능은 MVP 범위를 정할 때 쓰고, 플랫폼·구현 단서는 progress.md에 3·4단계 메모로 남긴다.
 
 ## 확정 (A, B 공통)

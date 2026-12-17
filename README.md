@@ -38,7 +38,7 @@ Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 
 - **중간에 멈춰도 됩니다.** 다음에 `/z2o:start`를 입력하면 멈춘 단계부터 이어집니다.
 - **개별 명령**(`/z2o:idea` 등)은 특정 단계를 다시 하거나 그 단계부터 시작할 때 씁니다.
-- 웹 리서치는 별도 에이전트(`z2o-researcher`)가 맡고 결과를 `research/`에 저장합니다. 상담 대화가 검색 결과로 길어지지 않게 하기 위해서입니다.
+- 2~5단계의 외부 조사는 해당 단계 연구원 한 명이 맡습니다. 상세 자료는 `research/`에, 핵심 근거와 불확실성은 대화에 남깁니다.
 - **5단계까지 끝낸 예전 프로젝트**도 `/z2o:start`를 입력하면 6단계(PRD)부터 이어집니다.
 
 ### z2o가 끝난 뒤
@@ -65,21 +65,26 @@ docs/z2o/{프로젝트명}/
 
 ## 리서치
 
-2~5단계에서는 최신 정보(참고 서비스, 스토어 정책, 버전·요금·라이선스, 공식 권장 구조·규정)를 **`z2o-researcher` 에이전트**가 조사합니다.
+기존 자료와 사용자가 제공한 내용을 먼저 확인합니다. 짧은 사실 확인도 같은 단계의 질문과 묶어 전용 연구원에게 맡깁니다. 질문과 후보 비교, 추천은 메인 대화에서 진행합니다.
 
-- 상세 결과는 `research/`에 저장하고, 대화에는 요약만 돌아옵니다.
-- 가격·정책·라이선스는 공식 출처에서만 가져오고, 못 찾으면 "미확인"으로 표시합니다.
-- 관계없는 주제는 여러 에이전트로 동시에 조사합니다.
-
-## Claude Code 모델·effort 설정
-
-| 대상 | model | effort |
+| 단계 | 연구원 | 조사 범위 |
 |---|---|---|
-| start, domain | opus | medium |
-| idea, platform, stack, architecture, prd | opus | high |
-| z2o-researcher | sonnet | medium |
+| idea | idea-researcher | 유사 제품·게임·도구의 기능과 사용자 불편 |
+| platform | platform-researcher | 실행·배포 환경, 정책과 비용 |
+| stack | stack-researcher | 기술·버전, 서비스 요금, 리소스 라이선스 |
+| architecture | architecture-researcher | 공식 권장 구조, 개발 관례, 적용 규정과 기술 위험 |
 
-`scripts/build.mjs`의 `claude.metadata`에서 설정합니다. 세션 모델도 Opus로 두고 쓰는 것을 권합니다.
+연구원은 `docs/z2o/{프로젝트명}/research/`에 출처 링크와 확인 날짜를 남깁니다. 공식 근거가 없는 가격·정책·버전·라이선스는 미확인으로 표시합니다. 위임이나 모델 사용, 검색, 저장이 막히면 원인과 재개 방법을 안내합니다. 권한이나 설정을 확인한 뒤 같은 단계 명령을 실행하면 기존 결과를 활용해 남은 질문부터 이어갑니다.
+
+### 연구원 모델
+
+| 도구 | 연구원 기본값 | 2단계 진입 |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/sub-agents) | `haiku` | `/z2o:idea` |
+| [Codex](https://developers.openai.com/codex/subagents/) | `gpt-6-luna`, 추론 강도 `high` 요청 | `$z2o:idea` |
+| [Antigravity](https://antigravity.google/docs/subagents/) | `flash` | `/z2o-idea` |
+
+연구원 기본값은 `scripts/build.mjs`의 `models`에서 관리합니다. 메인 모델 설정은 유지합니다. Claude Code의 메인 스킬은 Opus를 쓰며 start·domain은 medium, 나머지는 high입니다.
 
 ## 설치
 
@@ -90,7 +95,7 @@ docs/z2o/{프로젝트명}/
 | Codex | `codex plugin marketplace add "$PWD"` 실행 후 `codex plugin add z2o@nerdlab` |
 | Antigravity | `agy plugin install ./dist/antigravity` |
 
-Codex에서는 기존 연구원 지침을 읽고 위임이 가능한 경우에만 서브에이전트를 사용합니다. 위임할 수 없으면 같은 지침에 따라 직접 조사합니다.
+Codex는 [플러그인](https://developers.openai.com/codex/plugins/build/)의 연구원 Markdown 경로와 모델·추론 강도를 새 서브에이전트에 명시적으로 전달합니다. Codex CLI 0.178.0에서 플러그인 내부의 TOML은 자동 등록되지 않았습니다. 이 위임 방식은 별도 TOML 설치가 필요 없습니다. 사용 중인 환경에서 위임 요청이 필요하면 단계 명령 뒤에 “단계 전용 서브에이전트로 조사해 줘”를 붙이세요. 모델 지정이 지원되지 않으면 조사를 중단합니다.
 
 Claude Code에서 아래 두 줄을 차례로 입력합니다.
 
@@ -140,9 +145,8 @@ z2o/
     ├── skills/
     │   ├── start/ domain/              진입, 1단계
     │   ├── idea/ platform/ stack/ architecture/
-    │   │   └── references/research.md  단계별 리서치 방향
     │   └── prd/                        6단계 (리서치 없음)
-    ├── agents/z2o-researcher.md        리서치 에이전트
+    ├── agents/                         2~5단계 전용 연구원 4개
     └── shared/
         ├── principles.md               공통 대화 원칙, 단계 공통 절차
         ├── doc-template.md             문서 양식
@@ -157,7 +161,7 @@ z2o/
 | 제품 종류 추가 | `skills/domain/SKILL.md`의 목록·코드 + `shared/types/{코드}.md` 새로 만들기 + `shared/doc-template.md`의 코드 목록 |
 | 종류별 질문·체크 항목 (6단계 콘셉트·PRD 필수 항목 포함) | `shared/types/{코드}.md` |
 | PRD·콘셉트 문서 구성 | `skills/prd/SKILL.md`의 `06-prd.md 양식`, `06-concept.md 양식` |
-| 단계별 리서치 방향 | `skills/{단계}/references/research.md` |
+| 단계별 리서치 방향 | `agents/{단계}-researcher.md` |
 | 출처 규칙, 의뢰서 양식 | `shared/research-common.md` |
 | 대화 태도, 금지 사항 | `shared/principles.md` |
 | 문서 양식 | `shared/doc-template.md` |

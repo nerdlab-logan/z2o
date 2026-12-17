@@ -22,9 +22,9 @@ effort: high
 
 ## 리서치
 
-- 방법: `${CLAUDE_PLUGIN_ROOT}/skills/architecture/references/research.md` (A 공식 권장 구조, B 적용 규정, C 기술 위험). 공통 규칙: `${CLAUDE_PLUGIN_ROOT}/shared/research-common.md`
-- 초안을 만들기 **전에** `z2o-researcher` 에이전트에 A와 B를 **병렬로** 의뢰한다. 결과 파일: `research/05-official-guides.md`, `research/05-regulations.md`
-- 스파이크를 정할 때 위험 항목이 있으면 C를 의뢰한다. 결과 파일: `research/05-risks.md`
+- `${CLAUDE_PLUGIN_ROOT}/shared/research-common.md`를 읽고 `z2o:architecture-researcher`에게만 의뢰한다.
+- 설계 초안 전에 4단계 스택의 공식 권장 구조·개발 관례와 제품에 적용되는 규정을 함께 묻고, 한도와 규정 확인 항목을 초안에 반영한다. 결과 파일은 `research/05-official-guides.md`, `research/05-regulations.md`다.
+- 스파이크 후보에 기술 위험이 있으면 사례와 우회 방법을 물어 검증 방법과 대안에 반영한다. 결과 파일은 `research/05-risks.md`다.
 
 ## 정할 것
 

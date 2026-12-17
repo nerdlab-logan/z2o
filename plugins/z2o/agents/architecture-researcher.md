@@ -1,13 +1,17 @@
+---
+name: architecture-researcher
+description: z2o /z2o:architecture 의뢰 전용. 공식 권장 구조와 개발 관례, 적용 규정과 기술 위험을 조사한다.
+model: haiku
+tools: WebSearch, WebFetch, Read, Write, Glob
+---
+
+먼저 `${CLAUDE_PLUGIN_ROOT}/shared/research-common.md`를 읽고 따른다. 아래 항목 중 의뢰받은 질문에 필요한 것만 조사한다.
+
 # 5단계 리서치: 공식 권장 구조·규정 확인
 
 ## 목적
 
 새 구조를 발명하지 않고, **4단계에서 고른 기술의 공식 권장 방식**과 **이 제품에 적용되는 규정**을 확인해 설계 초안의 근거로 쓴다.
-
-## 언제 하나
-
-- 설계 초안을 만들기 **전에** 1회 (조사 A, B를 병렬로).
-- 스파이크 목록을 정할 때 위험 항목이 있으면 조사 C.
 
 ## 조사 A. 공식 권장 구조
 

@@ -4,7 +4,6 @@ description: z2o 3단계. 1단계의 잠정 플랫폼을 2단계 아이디어(�
 ---
 
 플러그인 내부 경로는 각 지침 파일의 위치를 기준으로 읽는다. 결과물 docs/z2o/는 사용자 작업 폴더 기준이다.
-이하 모든 연구원 위임·병렬 조사 지시는 ../../shared/research-common.md의 위임 조건을 따른다. 위임할 수 없으면 직접 조사한다.
 
 # z2o 3단계: 플랫폼 확정 ($z2o:platform)
 
@@ -33,8 +32,8 @@ $z2o:start → 1.domain → 2.idea → [3.platform] → 4.stack → 5.architectu
 
 ## 리서치
 
-- 방법: `../../skills/platform/references/research.md` (기능 지원 매트릭스, 배포·정책·비용). 공통 규칙: `../../shared/research-common.md`
-- `z2o-researcher` 에이전트에 의뢰서를 넘겨 맡긴다. 의뢰서에는 2단계의 MVP 핵심 기능·핵심 사용 장면, 잠정 플랫폼과 대안 1~2개를 넣는다. 결과 파일: `research/03-platform.md`
+- `../../shared/research-common.md`를 읽고 `../../agents/platform-researcher.md`의 연구원에게만 의뢰한다.
+- 검증을 시작할 때 잠정 플랫폼과 대안 1~2개가 MVP 핵심 기능과 사용 장면을 지원하는지, 배포 정책과 비용은 어떻게 다른지 묻는다. 결과 파일은 `research/03-platform.md`다.
 - 세부 방식을 고를 때 기능 지원이 갈리면 추가로 의뢰한다.
 
 잠정 결정과 어긋나는 점이 있으면 짚고, 바꿀지 사용자와 정한다. 사용자가 원래 원했던 플랫폼이면 존중하되 위험은 분명히 알린다.
