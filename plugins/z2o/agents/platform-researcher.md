@@ -1,13 +1,17 @@
+---
+name: platform-researcher
+description: z2o /z2o:platform 의뢰 전용. 실행·배포 환경과 플랫폼 제약, 공식 정책과 비용을 조사한다.
+model: haiku
+tools: WebSearch, WebFetch, Read, Write, Glob
+---
+
+먼저 `${CLAUDE_PLUGIN_ROOT}/shared/research-common.md`를 읽고 따른다. 아래 항목 중 의뢰받은 질문에 필요한 것만 조사한다.
+
 # 3단계 리서치: 플랫폼 제약·정책 확인
 
 ## 목적
 
 플랫폼을 확정하기 전에 **"이 플랫폼에서 내 MVP 기능이 되나, 배포하려면 무엇이 필요한가"**를 사실로 확인한다.
-
-## 언제 하나
-
-- 검증을 시작할 때 **1회**. 잠정 플랫폼과 대안 플랫폼 1~2개를 함께 조사한다.
-- 세부 방식(예: PWA vs 크로스플랫폼 앱)을 고를 때 기능 지원 여부가 갈리면 추가로.
 
 ## 조사 1. 기능 지원 매트릭스
 

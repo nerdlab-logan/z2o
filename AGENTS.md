@@ -19,7 +19,7 @@ z2o는 AI와 함께 제품을 기획하고 개발 준비를 돕는 플러그인�
 | 단계 전환과 재개 | [진입 스킬](src/skills/start/SKILL.md), [공통 원칙](src/shared/principles.md) |
 | 단계별 대화와 결과 문서 | `src/skills/<단계>/SKILL.md`, [문서 양식](src/shared/doc-template.md) |
 | 제품 종류별 판단 기준 | [유형별 지침](src/shared/types/) |
-| 리서치와 위임 | [공통 리서치 규칙](src/shared/research-common.md), [연구원 지침](src/agents/z2o-researcher.md) |
+| 리서치와 위임 | [공통 리서치 규칙](src/shared/research-common.md), [단계별 연구원 지침](src/agents/researcher/), [모델 설정](scripts/build.mjs) |
 | 플러그인 정보와 플랫폼별 변환 | [공통 메타데이터](src/plugin.json), [빌드 스크립트](scripts/build.mjs) |
 
 ## 수정 원칙

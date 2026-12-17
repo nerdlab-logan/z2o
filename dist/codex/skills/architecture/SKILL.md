@@ -4,7 +4,6 @@ description: z2o 5단계. 정해진 스택으로 시스템 구성도, 데이터 
 ---
 
 플러그인 내부 경로는 각 지침 파일의 위치를 기준으로 읽는다. 결과물 docs/z2o/는 사용자 작업 폴더 기준이다.
-이하 모든 연구원 위임·병렬 조사 지시는 ../../shared/research-common.md의 위임 조건을 따른다. 위임할 수 없으면 직접 조사한다.
 
 # z2o 5단계: 아키텍처·개발 스펙 ($z2o:architecture)
 
@@ -23,9 +22,9 @@ $z2o:start → 1.domain → 2.idea → 3.platform → 4.stack → [5.architectur
 
 ## 리서치
 
-- 방법: `../../skills/architecture/references/research.md` (A 공식 권장 구조, B 적용 규정, C 기술 위험). 공통 규칙: `../../shared/research-common.md`
-- 초안을 만들기 **전에** `z2o-researcher` 에이전트에 A와 B를 **병렬로** 의뢰한다. 결과 파일: `research/05-official-guides.md`, `research/05-regulations.md`
-- 스파이크를 정할 때 위험 항목이 있으면 C를 의뢰한다. 결과 파일: `research/05-risks.md`
+- `../../shared/research-common.md`를 읽고 `../../agents/architecture-researcher.md`의 연구원에게만 의뢰한다.
+- 설계 초안 전에 4단계 스택의 공식 권장 구조·개발 관례와 제품에 적용되는 규정을 함께 묻고, 한도와 규정 확인 항목을 초안에 반영한다. 결과 파일은 `research/05-official-guides.md`, `research/05-regulations.md`다.
+- 스파이크 후보에 기술 위험이 있으면 사례와 우회 방법을 물어 검증 방법과 대안에 반영한다. 결과 파일은 `research/05-risks.md`다.
 
 ## 정할 것
 

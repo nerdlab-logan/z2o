@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "z2o",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "description": "z2o — AI Product Planning Harness. AI로 소프트웨어를 만들고 싶은 사람을 위해 막연한 아이디어를 구체화하고, 제품 콘셉트와 MVP PRD를 완성합니다. 향후에는 프로젝트 뼈대와 공통 지침을 생성해 새 대화에서 z2o 없이 개발을 시작할 수 있도록 할 예정입니다.",
   "author": {
