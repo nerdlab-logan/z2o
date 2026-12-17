@@ -84,6 +84,7 @@ for (const { dir, command, prefix, root, call } of targets) {
   test(dir + ' 기획과 초기 설정의 진입 명령과 내부 경로가 연결된다', () => {
     const plugin = join(repo, dir)
     const skill = name => 'skills/' + prefix + name + '/SKILL.md'
+    const plan = 'skills/' + prefix + 'setup/references/setup-plan.md'
     const principles = 'shared/principles.md'
     const template = 'shared/doc-template.md'
     const readme = read(join(repo, 'README.md'))
@@ -101,7 +102,7 @@ for (const { dir, command, prefix, root, call } of targets) {
     for (const [from, expected] of [
       [skill('start'), [principles, skill('prd')]],
       [skill('prd'), [principles]],
-      [skill('setup'), [principles, template]],
+      [skill('setup'), [principles, template, plan]],
       [principles, [template, skill('setup')]],
     ]) {
       const refs = read(join(plugin, from)).matchAll(/`([^`\n]+\.md)`/g)
@@ -113,6 +114,21 @@ for (const { dir, command, prefix, root, call } of targets) {
         assert.ok(paths.includes(path), from + ' → ' + path)
         assert.ok(read(join(plugin, to)).length > 0, to)
       }
+    }
+  })
+
+  test(dir + ' 생성 계획은 기획 완료 후에만 쓰는 별도 결과물이다', () => {
+    const plugin = join(repo, dir)
+    const setup = read(join(plugin, 'skills', prefix + 'setup/SKILL.md'))
+    const template = read(join(plugin, 'shared/doc-template.md'))
+    const [planning, records] = template.split('### 초기 설정 기록')
+    const output = '`setup-plan.md`'
+    assert.ok(!planning.includes(output))
+    for (const body of [setup, records, read(join(repo, 'README.md'))]) {
+      assert.ok(body.includes(output), output)
+    }
+    for (const file of ['04-tech-stack.md', '05-architecture.md', '06-concept.md', '06-prd.md']) {
+      assert.ok(planning.includes(file) && setup.includes(file), file)
     }
   })
 }
