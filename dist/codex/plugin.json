@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "z2o",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "license": "MIT",
-  "description": "z2o — AI Product Planning Harness. AI와 함께 아이디어를 구체화하고 제품 콘셉트와 MVP PRD를 완성합니다. 별도 setup 명령으로 확정 PRD와 기술 설계를 대조해 프로젝트 생성 계획을 세웁니다. 프로젝트 뼈대와 공통 개발 지침 생성은 지원 예정입니다.",
+  "description": "z2o — AI Product Planning Harness. AI와 함께 아이디어를 구체화하고 제품 콘셉트와 MVP PRD를 완성합니다. 별도 setup 명령으로 확정 PRD와 설계를 대조하고 사용자 확인 후 로컬 개발용 프로젝트 뼈대를 생성·검증합니다.",
   "author": {
     "name": "logan"
   },
