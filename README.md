@@ -146,7 +146,8 @@ z2o/
     │   ├── start/ domain/              진입, 1단계
     │   ├── idea/ platform/ stack/ architecture/
     │   └── prd/                        6단계 (리서치 없음)
-    ├── agents/                         2~5단계 전용 연구원 4개
+    ├── agents/researcher/              2~5단계 전용 연구원
+    │   └── idea.md, platform.md, stack.md, architecture.md
     └── shared/
         ├── principles.md               공통 대화 원칙, 단계 공통 절차
         ├── doc-template.md             문서 양식
@@ -161,7 +162,7 @@ z2o/
 | 제품 종류 추가 | `skills/domain/SKILL.md`의 목록·코드 + `shared/types/{코드}.md` 새로 만들기 + `shared/doc-template.md`의 코드 목록 |
 | 종류별 질문·체크 항목 (6단계 콘셉트·PRD 필수 항목 포함) | `shared/types/{코드}.md` |
 | PRD·콘셉트 문서 구성 | `skills/prd/SKILL.md`의 `06-prd.md 양식`, `06-concept.md 양식` |
-| 단계별 리서치 방향 | `agents/{단계}-researcher.md` |
+| 단계별 리서치 방향 | `agents/researcher/{단계}.md` (빌드 시 `agents/{단계}-researcher.md`로 변환) |
 | 출처 규칙, 의뢰서 양식 | `shared/research-common.md` |
 | 대화 태도, 금지 사항 | `shared/principles.md` |
 | 문서 양식 | `shared/doc-template.md` |

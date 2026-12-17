@@ -39,8 +39,8 @@ const targets = {
   },
 }
 
-function render(platform, target, file) {
-  const root = platform === 'claude' ? '${CLAUDE_PLUGIN_ROOT}' : relative(dirname(file), '.').replaceAll('\\', '/')
+function render(platform, target, file, dest) {
+  const root = platform === 'claude' ? '${CLAUDE_PLUGIN_ROOT}' : relative(dirname(dest), '.').replaceAll('\\', '/')
   const vars = { root, input: '현재 요청에서 스킬 호출을 제외한 내용', question: '선택형 질문', ...target }
   const stage = file.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1]
   const agent = file.startsWith('agents/')
@@ -68,7 +68,7 @@ function render(platform, target, file) {
   const prefix = platform === 'antigravity' && !agent ? 'z2o-' : ''
   const fields = header.replace(/^name: /m, 'name: ' + prefix) + (target.metadata?.(name, agent) ?? '')
   const paths = platform === 'claude' ? '' : '\n플러그인 내부 경로는 각 지침 파일의 위치를 기준으로 읽는다. 결과물 docs/z2o/는 사용자 작업 폴더 기준이다.\n'
-  if (agent && file !== 'agents/' + name + '.md') throw Error('Agent name mismatch: ' + file)
+  if (agent && dest !== 'agents/' + name + '.md') throw Error('Agent name mismatch: ' + file)
   return '---\n' + fields + '---\n' + paths + body
 }
 
@@ -89,7 +89,9 @@ for (const [platform, target] of Object.entries(targets)) {
   for (const entry of readdirSync(resolve(repo, 'src'), { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith('.md')) continue
     const file = relative(resolve(repo, 'src'), resolve(entry.parentPath, entry.name)).replaceAll('\\', '/')
-    const dest = platform === 'antigravity' ? file.replace(/^skills\//, 'skills/z2o-') : file
-    write(dest, render(platform, target, file))
+    const dest = file
+      .replace(/^skills\//, skillPrefix)
+      .replace(/^agents\/researcher\/([^/]+)\.md$/, 'agents/$1-researcher.md')
+    write(dest, render(platform, target, file, dest))
   }
 }
