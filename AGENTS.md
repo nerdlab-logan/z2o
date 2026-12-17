@@ -1,8 +1,8 @@
 # z2o — AI Product Planning Harness
 
 z2o는 AI와 함께 제품을 기획하고 개발 준비를 돕는 플러그인이다.
-MVP PRD 확정까지 기획하고, 별도 `setup` 명령으로 확정 PRD와 기술 설계를 대조해 로컬 개발용 프로젝트 뼈대를 생성·검증한다.
-개발 문서와 범용 AI 작업 지침을 생성해 이후 개발에 z2o가 필요 없도록 하는 것이 [다음 목표](https://github.com/nerdlab-logan/z2o/issues/1)다.
+MVP PRD 확정까지 기획하고, 별도 `setup` 명령으로 확정 PRD와 기술 설계를 대조해 로컬 개발용 프로젝트 뼈대를 생성·검증한다. 이후 개발에 z2o가 필요 없도록 개발 문서와 공통 AI 작업 지침을 작성한다. 문서만 작성할 수도 있다.
+[새 AI 세션에서의 인계 검증](https://github.com/nerdlab-logan/z2o/issues/7)은 후속 작업이다.
 
 ## 개발 워크플로
 
@@ -20,6 +20,7 @@ MVP PRD 확정까지 기획하고, 별도 `setup` 명령으로 확정 PRD와 기
 | 사용법, 설치, 배포 | [README.md](README.md) |
 | 단계 전환과 재개 | [진입 스킬](src/skills/start/SKILL.md), [공통 원칙](src/shared/principles.md), [생성 계획 수립](src/skills/setup/SKILL.md), [계획 양식](src/skills/setup/references/setup-plan.md) |
 | 프로젝트 생성과 검증 | [스캐폴딩](src/skills/setup/references/scaffolding.md), [실행 결과 양식](src/skills/setup/references/setup-result.md) |
+| 개발 문서와 AI 작업 지침 | [하네스 구성과 재개](src/skills/setup/references/harness.md), [개발 문서 작성 기준](src/skills/setup/references/development-docs.md) |
 | 단계별 대화와 결과 문서 | `src/skills/<단계>/SKILL.md`, [문서 양식](src/shared/doc-template.md) |
 | 제품 종류별 판단 기준 | [유형별 지침](src/shared/types/) |
 | 리서치와 위임 | [공통 리서치 규칙](src/shared/research-common.md), [단계별 연구원 지침](src/agents/researcher/), [모델 설정](scripts/build.mjs) |

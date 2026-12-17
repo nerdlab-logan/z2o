@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const repo = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+const setupReference = name => read(join(repo, 'src/skills/setup/references', name + '.md'))
 const stages = ['idea', 'platform', 'stack', 'architecture']
 const targets = [
   { dir: 'plugins/z2o', command: '/z2o:', prefix: '', root: '${CLAUDE_PLUGIN_ROOT}', call: role => 'z2o:' + role },
@@ -84,8 +85,8 @@ for (const { dir, command, prefix, root, call } of targets) {
   test(dir + ' 기획과 초기 설정의 진입 명령과 내부 경로가 연결된다', () => {
     const plugin = join(repo, dir)
     const skill = name => 'skills/' + prefix + name + '/SKILL.md'
-    const setupRefs = ['setup-plan', 'scaffolding', 'setup-result']
-      .map(name => 'skills/' + prefix + 'setup/references/' + name + '.md')
+    const setupRef = name => 'skills/' + prefix + 'setup/references/' + name + '.md'
+    const setupRefs = ['setup-plan', 'scaffolding', 'setup-result', 'harness'].map(setupRef)
     const principles = 'shared/principles.md'
     const template = 'shared/doc-template.md'
     const readme = read(join(repo, 'README.md'))
@@ -104,6 +105,7 @@ for (const { dir, command, prefix, root, call } of targets) {
       [skill('start'), [principles, skill('prd')]],
       [skill('prd'), [principles]],
       [skill('setup'), [principles, template, ...setupRefs, 'shared/types/ai.md']],
+      [setupRef('harness'), [setupRef('setup-plan'), setupRef('development-docs')]],
       [principles, [template, skill('setup')]],
     ]) {
       const refs = read(join(plugin, from)).matchAll(/`([^`\n]+\.md)`/g)
@@ -129,37 +131,67 @@ for (const { dir, command, prefix, root, call } of targets) {
         assert.ok(body.includes(output), output)
       }
     }
+    for (const field of ['실행 승인', '문서 작성 승인', '하네스 구성']) {
+      const entry = '- ' + field + ': {'
+      assert.ok(!planning.includes(entry) && records.includes(entry), field)
+    }
     for (const file of ['04-tech-stack.md', '05-architecture.md', '06-concept.md', '06-prd.md']) {
       assert.ok(planning.includes(file) && setup.includes(file), file)
     }
   })
 
-  test(dir + ' setup에서 제품별 스캐폴딩 기준을 찾을 수 있다', () => {
+  test(dir + ' setup에서 제품별 스캐폴딩 기준과 개발 지침을 찾을 수 있다', () => {
     const plugin = join(repo, dir)
     const setup = read(join(plugin, 'skills', prefix + 'setup/SKILL.md'))
     assert.ok(setup.includes(root + '/shared/types/{코드}.md'))
     const types = join(plugin, 'shared/types')
     for (const file of files(types)) {
-      assert.match(read(join(types, file)), /^## 스캐폴딩\n- .+/m, file)
+      const checklist = read(join(types, file))
+      assert.match(checklist, /^## 스캐폴딩\n- .+/m, file)
+      assert.match(checklist, /^## 개발 지침\n- .+/m, file)
     }
   })
 }
 
-test('스캐폴딩 판정은 결과 양식과 진행 기록에서 같은 상태와 재개 위치를 사용한다', () => {
-  const refs = join(repo, 'src/skills/setup/references')
-  const result = read(join(refs, 'setup-result.md'))
+test('세 도구에서 같은 AGENTS.md를 계획하고 같은 작성 기준을 배포한다', () => {
+  const docs = setupReference('development-docs')
+  for (const { dir, prefix } of targets) {
+    const skills = join(repo, dir, 'skills')
+    const design = read(join(skills, prefix + 'architecture/SKILL.md'))
+    assert.ok(design.includes('`AGENTS.md`'), dir)
+    assert.equal(read(join(skills, prefix + 'setup/references/development-docs.md')), docs, dir)
+  }
+  assert.match(docs, /Codex.*Antigravity.*`AGENTS\.md`/)
+  assert.match(docs, /`CLAUDE\.md`.*`@AGENTS\.md`/)
+})
+
+test('생성 계획, 개발 문서 작성 기준과 사용 안내의 출력 경로가 일치한다', () => {
+  const documents = [
+    'README.md', 'AGENTS.md', 'CLAUDE.md', 'docs/product.md', 'docs/tech-stack.md',
+    'docs/architecture.md', 'docs/conventions.md', 'docs/adr/', 'docs/adr/README.md',
+    'docs/design-system.md', 'docs/concept.md', 'docs/operations.md',
+  ]
+  for (const file of ['setup-plan', 'development-docs', 'README']) {
+    const body = file === 'README' ? read(join(repo, 'README.md')) : setupReference(file)
+    for (const path of documents) assert.ok(body.includes('`' + path + '`'), file + ' → ' + path)
+  }
+})
+
+test('화면·콘셉트 문서는 제품에 따라 택하고 운영 문서는 별도로 판단한다', () => {
+  const plan = setupReference('setup-plan')
+  assert.match(plan, /^\| 게임 \| `docs\/concept\.md` \|/m)
+  assert.match(plan, /^\| 화면 중심 제품.*팝업 UI.* \| `docs\/design-system\.md` \|/m)
+  assert.match(plan, /^\| 화면 없는 CLI·자동화.* \| 둘 다 생략 \|/m)
+  assert.match(plan, /^운영 문서.*출시 목적.*서버·DB·상시 운영.*`docs\/operations\.md`/m)
+})
+
+const options = (body, field) => body.split('- ' + field + ': {')[1].split('}')[0].split(' / ')
+
+function assertTransitions(reference, transitions) {
   const progress = read(join(repo, 'src/shared/doc-template.md'))
-  const rows = read(join(refs, 'scaffolding.md')).split('\n')
-  const options = (body, field) => body.split('- ' + field + ': {')[1].split('}')[0].split(' / ')
-  const outcomes = options(result, '결과').filter(item => item !== '진행 중')
+  const rows = setupReference(reference).split('\n')
   const states = options(progress, '초기 설정')
   const steps = options(progress, '재개 위치')
-  const transitions = {
-    '완료': '진행 중 / 하네스 구성',
-    '조건부 완료': '진행 중 / 하네스 구성',
-    '중단': '중단 / 스캐폴딩 또는 생성 계획',
-  }
-  assert.deepEqual(outcomes.sort(), Object.keys(transitions).sort())
   for (const [outcome, transition] of Object.entries(transitions)) {
     const matches = rows.filter(row => row.startsWith('| ' + outcome + ' |'))
     assert.equal(matches.length, 1, outcome)
@@ -168,4 +200,31 @@ test('스캐폴딩 판정은 결과 양식과 진행 기록에서 같은 상태�
     assert.ok(states.includes(state), state)
     for (const step of next.split(' 또는 ')) assert.ok(steps.includes(step), step)
   }
+}
+
+test('스캐폴딩 판정은 결과 양식과 진행 기록에서 같은 상태와 재개 위치를 사용한다', () => {
+  const result = setupReference('setup-result')
+  const outcomes = options(result, '결과').filter(item => item !== '진행 중')
+  const transitions = {
+    '완료': '진행 중 / 하네스 구성',
+    '조건부 완료': '진행 중 / 하네스 구성',
+    '중단': '중단 / 스캐폴딩 또는 생성 계획',
+  }
+  assert.deepEqual(outcomes.sort(), Object.keys(transitions).sort())
+  assertTransitions('scaffolding', transitions)
+})
+
+test('하네스 구성은 방식별 근거를 구분하고 작성 완료 후 검증에서 재개한다', () => {
+  const plan = setupReference('setup-plan')
+  const rows = setupReference('harness').split('\n')
+  const modes = options(plan, '방식')
+  assert.deepEqual(modes, ['스캐폴딩과 문서', '문서만'])
+  const [full, docsOnly] = modes.map(mode => rows.find(row => row.startsWith('| ' + mode + ' |')))
+  assert.match(full, /조건부 완료.*`setup-result\.md`/)
+  assert.match(docsOnly, /`예정`.*`미검증`/)
+  assertTransitions('harness', {
+    '확인 대기': '진행 중 / 하네스 구성',
+    '중단': '중단 / 하네스 구성',
+    '작성 완료': '진행 중 / 검증',
+  })
 })
