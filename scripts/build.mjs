@@ -16,7 +16,7 @@ const targets = {
   claude: {
     dir: 'plugins/z2o', manifest: '.claude-plugin/plugin.json',
     command: '/z2o:', question: 'AskUserQuestion',
-    input: '$ARGUMENTS', rules: 'CLAUDE.md', assistant: 'Claude/Codex',
+    input: '$ARGUMENTS',
     delegation: '단계 스킬에 지정된 플러그인 에이전트를 호출한다.',
     metadata(name, agent) {
       if (agent) return 'model: ' + models.claude + '\ntools: WebSearch, WebFetch, Read, Write, Glob\n'
@@ -28,13 +28,13 @@ const targets = {
   codex: {
     dir: 'dist/codex', manifest: 'plugin.json',
     schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
-    command: '$z2o:', rules: 'AGENTS.md', assistant: 'Codex',
+    command: '$z2o:',
     delegation: `단계에 지정된 역할로 새 서브에이전트를 명시적으로 호출한다. model = "${models.codex.model}", model_reasoning_effort = "${models.codex.model_reasoning_effort}"를 요청하고 해당 연구원 Markdown의 절대 경로를 전달해 먼저 읽게 한다. 모델 지정이 불가능하면 중단한다.`,
   },
   antigravity: {
     dir: 'dist/antigravity', manifest: 'plugin.json',
     schema: 'https://antigravity.google/schemas/v1/plugin.json',
-    command: '/z2o-', rules: 'GEMINI.md', assistant: 'Antigravity',
+    command: '/z2o-',
     delegation: '단계 스킬에 지정된 플러그인 서브에이전트를 호출한다. 검색과 결과 파일 쓰기가 가능하도록 도구를 허용한다.',
     metadata: (_, agent) => agent ? 'subagent: true\nmainAgent: false\nmodel: ' + models.antigravity + '\ntools: [read_file, search_web, write_file, send_message]\n' : '',
   },
