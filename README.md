@@ -1,6 +1,6 @@
 # z2o — AI Product Planning Harness
 
-z2o(zero-to-one)는 **AI와 함께 소프트웨어를 만들고 싶은 사람을 위한 제품 기획 플러그인**입니다. 막연한 아이디어에서 출발해 무엇을 어떻게 만들지 결정하고, 현재는 제품 콘셉트와 최소 기능 제품의 요구사항 문서(MVP PRD)를 완성하면 기획을 마칩니다. 앞으로는 프로젝트 뼈대와 AI 개발용 공통 지침까지 구성해, **새 대화에서 z2o나 이전 대화 없이 프로젝트 파일만으로 첫 기능 구현을 시작할 수 있는 상태**를 목표로 합니다.
+z2o(zero-to-one)는 **AI와 함께 소프트웨어를 만들고 싶은 사람을 위한 제품 기획 플러그인**입니다. 막연한 아이디어에서 출발해 무엇을 어떻게 만들지 결정하고, 제품 콘셉트와 최소 기능 제품의 요구사항 문서(MVP PRD)를 완성하면 기획을 마칩니다. 별도 `setup` 명령으로 초기 설정 준비 상태와 재개 위치도 확인할 수 있습니다. 앞으로는 프로젝트 뼈대와 AI 개발용 공통 지침까지 구성해, **새 대화에서 z2o나 이전 대화 없이 프로젝트 파일만으로 첫 기능 구현을 시작할 수 있는 상태**를 목표로 합니다.
 
 Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 
@@ -12,7 +12,13 @@ Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 
 ## 빠른 시작
 
-아래 예시와 단계 표는 Claude Code 기준입니다. Codex에서는 `$z2o:start`, Antigravity에서는 `/z2o-start`로 시작합니다. 개별 단계도 같은 방식으로 `start` 자리에 단계 이름을 넣습니다.
+아래 예시와 단계 표는 Claude Code 기준입니다. 개별 단계도 같은 방식으로 `start` 자리에 단계 이름을 넣습니다.
+
+| 도구 | 기획 시작·재개 | 콘셉트·PRD | 초기 설정 확인(선택) |
+|---|---|---|---|
+| Claude Code | `/z2o:start` | `/z2o:prd` | `/z2o:setup` |
+| Codex | `$z2o:start` | `$z2o:prd` | `$z2o:setup` |
+| Antigravity | `/z2o-start` | `/z2o-prd` | `/z2o-setup` |
 
 ```
 /z2o:start
@@ -42,7 +48,8 @@ Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 - **중간에 멈춰도 됩니다.** 다음에 `/z2o:start`를 입력하면 멈춘 단계부터 이어집니다.
 - **개별 명령**(`/z2o:idea` 등)은 특정 단계를 다시 하거나 그 단계부터 시작할 때 씁니다.
 - 2~5단계의 외부 조사는 해당 단계 연구원 한 명이 맡습니다. 상세 자료는 `research/`에, 핵심 근거와 불확실성은 대화에 남깁니다.
-- **5단계까지 끝낸 예전 프로젝트**도 `/z2o:start`를 입력하면 6단계(PRD)부터 이어집니다.
+- **5단계까지 끝낸 예전 프로젝트**는 6단계부터 이어집니다. PRD 초안이 있으면 미결 질문부터, 확정된 PRD에 요약만 빠졌으면 요약 작성부터 진행합니다.
+- **6단계까지 끝낸 예전 프로젝트**의 `현재 단계: 완료`도 기획 완료로 인정합니다. 기획을 반복하거나 초기 설정으로 자동 전환하지 않습니다.
 
 ### 2단계에서 아이디어 정하기
 
@@ -60,7 +67,7 @@ Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 
 중간에 멈추면 선택한 방식, 조사 파일, 번호별 후보와 미결 질문이 `progress.md`에 남습니다. 새 대화에서 예를 들어 `/z2o:start my-game 이어서 1번과 3번을 조합해 줘`처럼 이어갈 수 있습니다. 예전 양식의 제품 종류와 플랫폼도 그대로 읽습니다.
 
-### z2o가 끝난 뒤
+### 기획을 마친 뒤
 
 개발은 **새 대화**에서 시작하는 것을 권합니다. 새 대화에서 `docs/z2o/{프로젝트명}/README.md`, `06-prd.md`, `06-concept.md`를 먼저 읽게 한 뒤, 쓰는 개발 도구·워크플로로 작업을 쪼개고 구현하면 됩니다.
 
@@ -68,13 +75,36 @@ Claude Code, Codex, Google Antigravity에서 사용할 수 있습니다.
 
 `06-prd.md`는 문제 정의, 해결 방향, 사용자 스토리, 기능 상세(동작 규칙·예외·완료 조건), 화면과 흐름, 데이터, 구현 결정, 테스트 방향, 범위 밖, 용어로 구성됩니다. 흔히 쓰는 PRD·스펙 구성이라 다른 도구에 그대로 넘기기 쉽습니다.
 
+### 초기 설정 준비 상태 확인
+
+기획 문서만 필요하면 여기서 끝입니다. 초기 설정을 준비할 때는 별도 명령으로 원하는 기획을 확인합니다. **현재 `setup`은 읽기 전용입니다.** 진행 기록을 수정하거나 프로젝트 생성·설치·검증을 실행하지 않습니다.
+
+```
+/z2o:setup
+/z2o:setup docs/z2o/my-game
+/z2o:setup ../planning/docs/z2o/my-game
+```
+
+인자는 기획 폴더 경로입니다. 생략하면 `docs/z2o/` 아래에서 찾고, 여러 개면 선택을 기다립니다. `progress.md`의 1~6단계 체크와 현재 단계, 실제 기획 문서, PRD의 `상태: 확정`을 대조합니다. 예를 들어 완료로 표시돼 있어도 PRD가 초안이면 `/z2o:start`로 6단계의 미결 질문부터 이어가도록 안내합니다.
+
+`progress.md`에서 `현재 단계`는 기획 진행을, `초기 설정`은 별도 설정 이력을 나타냅니다. 예전 문서에 설정 기록이 없으면 `미시작`으로 봅니다. 중단한 기록이 있다면 마지막 성공과 실제 파일을 대조해 남은 작업을 안내합니다. 앞 단계 결정을 바꾸면 영향을 받는 기획과 설정만 다시 확인합니다.
+
+아래는 [지원 예정인 초기 설정](https://github.com/nerdlab-logan/z2o/issues/1)의 두 방식입니다. 둘 다 `setup` 안에서 진행할 예정이며, ‘문서만’은 개발 문서와 AI 작업 지침만 추가하는 방식입니다.
+
+| 방식 | 내부 순서 | 완료 표시 |
+|---|---|---|
+| 스캐폴딩과 문서 | 생성 계획 → 프로젝트 뼈대 생성 → 개발 문서·AI 작업 지침 구성 → 실행과 새 대화에서의 인계 검증 | `초기 설정 완료` |
+| 문서만 | 생성 계획 → 개발 문서·AI 작업 지침 구성 → 문서 검증 | `문서만 완료`. 실행은 미검증 |
+
+문서만 완료한 뒤 전체 설정으로 전환할 때는 개발 폴더와 기존 파일의 충돌을 다시 확인하고, 실제 구조에 맞춰 문서와 검증 결과를 갱신합니다.
+
 ## 결과물
 
 실행한 폴더 아래에 쌓입니다.
 
 ```
 docs/z2o/{프로젝트명}/
-├── progress.md          진행 상황 (이어서 하기에 사용)
+├── progress.md          기획 진행 단계와 초기 설정 상태
 ├── 01-domain.md ~ 05-architecture.md
 ├── 06-concept.md        콘셉트: 분위기·설정·톤 (종류별 맞춤)
 ├── 06-prd.md            MVP PRD → 개발의 출발점
@@ -140,7 +170,7 @@ Claude Code에서 아래 두 줄을 차례로 입력합니다.
 1. 공통 내용은 `src/`에서, 플랫폼별 변환은 `scripts/build.mjs`에서 수정합니다.
 2. 배포할 때는 `src/plugin.json`의 버전을 올립니다.
 3. Node.js 22 이상에서 `node scripts/build.mjs`로 세 플러그인을 생성합니다.
-4. `node --test scripts/build.test.mjs`로 배포본과 원본의 일치, 이전 파일 정리, 단계별 명령과 연구원 경로를 확인합니다.
+4. `node --test scripts/build.test.mjs`로 배포본과 원본의 일치, 이전 파일 정리, 기획과 초기 설정 명령, 내부 문서와 연구원 경로를 확인합니다.
 5. `claude plugin validate plugins/z2o`, `agy plugin validate ./dist/antigravity --strict`와 Codex 로컬 설치로 확인합니다.
 6. 원본과 생성된 플러그인을 함께 커밋합니다.
 
@@ -167,7 +197,8 @@ z2o/
     ├── skills/
     │   ├── start/ domain/              진입, 1단계
     │   ├── idea/ platform/ stack/ architecture/
-    │   └── prd/                        6단계 (리서치 없음)
+    │   ├── prd/                        기획 6단계 (리서치 없음)
+    │   └── setup/                      초기 설정 준비 상태와 재개 위치 확인
     ├── agents/researcher/              2~5단계 전용 연구원
     │   └── idea.md, platform.md, stack.md, architecture.md
     └── shared/
@@ -185,6 +216,7 @@ z2o/
 | 아이디어 구체화와 발굴 방식 | `skills/idea/SKILL.md`, `skills/idea/references/discovery.md` |
 | 종류별 질문·체크 항목 (6단계 콘셉트·PRD 필수 항목 포함) | `shared/types/{코드}.md` |
 | PRD·콘셉트 문서 구성 | `skills/prd/SKILL.md`의 `06-prd.md 양식`, `06-concept.md 양식` |
+| 기획 완료 판정과 초기 설정 재개 | `shared/principles.md`, `shared/doc-template.md`, `skills/setup/SKILL.md` |
 | 단계별 리서치 방향 | `agents/researcher/{단계}.md` (빌드 시 `agents/{단계}-researcher.md`로 변환) |
 | 출처 규칙, 의뢰서 양식 | `shared/research-common.md` |
 | 대화 태도, 금지 사항 | `shared/principles.md` |
